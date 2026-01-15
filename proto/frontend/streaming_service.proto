@@ -1,0 +1,143 @@
+syntax = "proto3";
+
+package winston.frontend;
+
+import "shared/streams.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "winston.frontend/frontend";
+
+// Streaming service API
+
+service StreamingService {
+  // Stream operations
+  rpc GetStreams(GetStreamsRequest) returns (GetStreamsResponse);
+  rpc GetStreamsConfig(GetStreamsConfigRequest) returns (GetStreamsConfigResponse);
+  rpc CreateStream(CreateStreamRequest) returns (CreateStreamResponse);
+  rpc DeleteStream(DeleteStreamRequest) returns (DeleteStreamResponse);
+  rpc UpdateStream(UpdateStreamRequest) returns (UpdateStreamResponse);
+
+  // SubStream operations
+  rpc GetSubStreamsByParentID(GetSubStreamsByParentIDRequest) returns (GetSubStreamsByParentIDResponse);
+  rpc CreateSubStream(CreateSubStreamRequest) returns (CreateSubStreamResponse);
+  rpc DeleteSubStream(DeleteSubStreamRequest) returns (DeleteSubStreamResponse);
+  rpc UpdateSubStream(UpdateSubStreamRequest) returns (UpdateSubStreamResponse);
+
+  // Recording operations
+  rpc GetRecordingsByStreamID(GetRecordingsByStreamIDRequest) returns (GetRecordingsByStreamIDResponse);
+  rpc GetRecordingsByTimeRange(GetRecordingsByTimeRangeRequest) returns (GetRecordingsByTimeRangeResponse);
+}
+
+// Request/Response messages for Stream operations
+
+message GetStreamsRequest {}
+
+message GetStreamsResponse {
+  repeated winston.shared.Stream streams = 1;
+}
+
+message GetStreamsConfigRequest {}
+
+message GetStreamsConfigResponse {
+  repeated winston.shared.StreamConfig configs = 1;
+}
+
+message CreateStreamRequest {
+  string name = 1 [(buf.validate.field).string = {
+    min_len: 1,
+    max_len: 255
+  }];
+}
+
+message CreateStreamResponse {
+  winston.shared.Stream stream = 1;
+}
+
+message DeleteStreamRequest {
+  bytes stream_id = 1 [(buf.validate.field).bytes.len = 16];
+}
+
+message DeleteStreamResponse {}
+
+message UpdateStreamRequest {
+  bytes stream_id = 1 [(buf.validate.field).bytes.len = 16];
+  string name = 2 [(buf.validate.field).string = {
+    min_len: 1,
+    max_len: 255
+  }];
+}
+
+message UpdateStreamResponse {
+  winston.shared.Stream stream = 1;
+}
+
+// Request/Response messages for SubStream operations
+
+message GetSubStreamsByParentIDRequest {
+  bytes stream_id = 1 [(buf.validate.field).bytes.len = 16];
+}
+
+message GetSubStreamsByParentIDResponse {
+  repeated winston.shared.SubStream sub_streams = 1;
+}
+
+message CreateSubStreamRequest {
+  bytes stream_id = 1 [(buf.validate.field).bytes.len = 16];
+  string name = 2 [(buf.validate.field).string = {
+    min_len: 1,
+    max_len: 255
+  }];
+  string rtsp_url = 3 [(buf.validate.field).string = {
+    min_len: 1,
+    max_len: 512,
+    pattern: "^rtsp://.*"
+  }];
+}
+
+message CreateSubStreamResponse {
+  winston.shared.SubStream sub_stream = 1;
+}
+
+message DeleteSubStreamRequest {
+  bytes stream_id = 1 [(buf.validate.field).bytes.len = 16];
+  bytes sub_stream_id = 2 [(buf.validate.field).bytes.len = 16];
+}
+
+message DeleteSubStreamResponse {}
+
+message UpdateSubStreamRequest {
+  bytes sub_stream_id = 1 [(buf.validate.field).bytes.len = 16];
+  string name = 2 [(buf.validate.field).string = {
+    min_len: 1,
+    max_len: 255
+  }];
+  string rtsp_url = 3 [(buf.validate.field).string = {
+    min_len: 1,
+    max_len: 512,
+    pattern: "^rtsp://.*"
+  }];
+}
+
+message UpdateSubStreamResponse {
+  winston.shared.SubStream sub_stream = 1;
+}
+
+// Request/Response messages for Recording operations
+
+message GetRecordingsByStreamIDRequest {
+  bytes stream_id = 1 [(buf.validate.field).bytes.len = 16];
+}
+
+message GetRecordingsByStreamIDResponse {
+  repeated winston.shared.Recording recordings = 1;
+}
+
+message GetRecordingsByTimeRangeRequest {
+  bytes stream_id = 1 [(buf.validate.field).bytes.len = 16];
+  int64 start_time_unix = 2; // Unix timestamp in seconds
+  int64 end_time_unix = 3;   // Unix timestamp in seconds
+}
+
+message GetRecordingsByTimeRangeResponse {
+  repeated winston.shared.Recording recordings = 1;
+}

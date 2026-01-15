@@ -1,0 +1,21 @@
+# Temporal dynamic configuration
+# See: https://docs.temporal.io/references/dynamic-configuration
+
+# Relaxed settings for local development
+limit.maxIDLength:
+  - value: 255
+    constraints: {}
+
+system.forceSearchAttributesCacheRefreshOnRead:
+  - value: true
+    constraints: {}
+
+# History settings
+history.maximumSignalsPerExecution:
+  - value: 10000
+    constraints: {}
+
+# Frontend settings
+frontend.enableClientVersionCheck:
+  - value: false
+    constraints: {}

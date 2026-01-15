@@ -1,0 +1,62 @@
+services:
+  winston-postgresql:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: winston
+      POSTGRES_USER: winston
+    ports:
+      - "5440:5432"
+    volumes:
+      - winston_pgdata:/var/lib/postgresql
+
+  # --- Temporal (Postgres + auto-setup + UI) ---
+  temporal-postgresql:
+    image: postgres:18
+    environment:
+      POSTGRES_PASSWORD: temporal
+      POSTGRES_USER: temporal
+    ports:
+      - "5441:5432"
+    volumes:
+      - temporal_pgdata:/var/lib/postgresql
+
+  temporal:
+    image: temporalio/auto-setup:latest
+    depends_on:
+      - temporal-postgresql
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_USER: temporal
+      POSTGRES_PWD: temporal
+      POSTGRES_SEEDS: temporal-postgresql
+      DYNAMIC_CONFIG_FILE_PATH: /config/dynamicconfig.yaml
+    volumes:
+      - ./config/temporal:/config
+    ports:
+      - "7233:7233"
+
+  temporal-ui:
+    image: temporalio/ui:latest
+    depends_on:
+      - temporal
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    ports:
+      - "8080:8080"
+
+  go2rtc:
+    image: alexxit/go2rtc:latest
+    # go2rtc exposes HTTP UI/API (1984), RTSP (8554), and WebRTC (8555)
+    ports:
+      - "1984:1984"
+      - "8554:8554"
+      - "8555:8555/tcp"
+      - "8555:8555/udp"
+    volumes:
+      - ./config:/config
+
+volumes:
+  temporal_pgdata:
+  winston_pgdata:

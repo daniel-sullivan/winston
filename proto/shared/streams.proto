@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package winston.shared;
+
+option go_package = "winston.shared/shared";
+
+// Shared message types for streams
+
+message Stream {
+  bytes id = 1;
+  string name = 2;
+  repeated SubStream sub_streams = 3;
+}
+
+enum Codec {
+  UNKNOWN = 0;
+  H264 = 1;
+  H265 = 2; // Also known as HEVC
+  VP8 = 3;
+  VP9 = 4;
+  MJPEG = 5;
+  HEVC = 6; // Alias for H265
+}
+
+enum SubStreamStatus {
+  STATUS_UNKNOWN = 0;
+  STATUS_ONLINE = 1;
+  STATUS_OFFLINE = 2;
+}
+
+message SubStream {
+  bytes id = 1;
+  bytes parent_stream_id = 2;
+  string name = 3;
+  string rtsp_url = 4;
+  int32 resolution_w = 5;
+  int32 resolution_h = 6;
+  Codec codec = 7;
+  SubStreamStatus status = 8;
+  int64 last_seen_unix = 9; // Unix timestamp in seconds, 0 if never seen
+}
+
+// StreamConfig provides information needed for live viewing
+message StreamConfig {
+  bytes stream_id = 1;
+  string stream_name = 2;
+  bytes sub_stream_id = 3;
+  string sub_stream_name = 4;
+  string go2rtc_stream_name = 5; // Format: "StreamName_SubstreamName"
+  int32 resolution_w = 6;
+  int32 resolution_h = 7;
+  Codec codec = 8;
+  SubStreamStatus status = 9;
+}
+
+// Recording represents a recorded video segment
+message Recording {
+  bytes id = 1;
+  bytes sub_stream_id = 2;
+  int64 start_time_unix = 3; // Unix timestamp in seconds
+  int64 end_time_unix = 4;   // Unix timestamp in seconds
+  int32 duration_seconds = 5;
+  string file_path = 6;
+  int64 file_size_bytes = 7;
+  int64 created_at_unix = 8; // Unix timestamp in seconds
+}

@@ -1,0 +1,32 @@
+# Buf code generation configuration
+version: v2
+managed:
+  enabled: true
+  override:
+    - file_option: go_package_prefix
+      value: winston/backend/grpc/generated
+  disable:
+    - module: buf.build/bufbuild/protovalidate
+plugins:
+  # Go code generation (uses locally installed protoc-gen-go)
+  - local: protoc-gen-go
+    out: backend/grpc/generated
+    opt:
+      - paths=source_relative
+  # Go gRPC code generation (uses locally installed protoc-gen-go-grpc)
+  - local: protoc-gen-go-grpc
+    out: backend/grpc/generated
+    opt:
+      - paths=source_relative
+  # TypeScript Protobuf ES code generation (PATH includes node_modules/.bin)
+  - local: protoc-gen-es
+    out: frontend/src/shared/grpc_gen
+    opt:
+      - target=ts
+  # TypeScript Connect-ES code generation (PATH includes node_modules/.bin)
+  - local: protoc-gen-connect-es
+    out: frontend/src/shared/grpc_gen
+    opt:
+      - target=ts
+inputs:
+  - directory: proto

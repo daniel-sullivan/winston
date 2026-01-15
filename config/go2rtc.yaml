@@ -1,0 +1,15 @@
+api:
+    listen: :1984
+rtsp:
+    listen: :8554
+streams:
+    Driveway_Main:
+        - rtsp://admin:password@10.100.1.29:554/live/main
+    Driveway_Sub:
+        - rtsp://admin:password@10.100.1.29:554/live/sub
+        - ffmpeg:Driveway_Sub#video=h264#hardware
+webrtc:
+    candidates:
+        - 127.0.0.1:8555
+        - stun:8555
+    listen: :8555

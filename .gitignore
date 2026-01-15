@@ -1,0 +1,32 @@
+# Binaries
+winston
+winston.exe
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build outputs
+web/frontend/dist/
+
+# Runtime files
+*.db
+*.log
+recordings/
+
+# Go specific
+vendor/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local

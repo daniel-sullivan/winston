@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:*)",
+      "Bash(go mod tidy:*)",
+      "Bash(go test:*)",
+      "Bash(dir:*)",
+      "Bash(powershell -Command '$env:PATH += \\\"\";$env:USERPROFILE\\\\protoc\\\\bin\\\"\"; make proto-web')",
+      "mcp__ide__getDiagnostics",
+      "Bash(where:*)",
+      "Bash(buf generate:*)",
+      "Bash(npx tsc:*)",
+      "Bash(cat:*)",
+      "Bash(make migrate-up:*)",
+      "Bash(make sqlc:*)",
+      "Bash(go build:*)",
+      "Bash(go get:*)",
+      "Bash(go list:*)",
+      "Bash(make:*)",
+      "Bash(buf dep update:*)",
+      "Bash(export PATH=\"$PWD/frontend/node_modules/.bin:$HOME/go/bin:$PATH\")",
+      "Bash(curl:*)",
+      "Bash(docker-compose restart:*)",
+      "Bash(docker-compose logs:*)",
+      "Bash(jq:*)",
+      "Bash(powershell -Command '$env:PATH += \"\";$env:USERPROFILE\\\\protoc\\\\bin\"\"; make proto-web')",
+      "Bash(export PATH=\"$PWD/frontend/node_modules/.bin:$PATH\")"
+    ]
+  }
+}
